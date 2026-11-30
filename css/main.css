@@ -165,29 +165,38 @@
 
 @layer nav {
   .nav {
+    /* Flex settings */
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 2rem;
 
+    /* Centers the text */
     text-align: center;
 
+    /* This is separate from the nav-item links, as this is just for the site title where a logo would go. */
     a.site-title {
+      /* Typography settings */
       font-size: var(--type-scale-h5);
       font-weight: 700;
       text-decoration: none;
+      
+      /* Transitions the color between states. */
       transition: color 0.3s;
 
+      /* Default color for the link */
       &:link,
       &:visited {
         color: var(--white);
       }
 
+      /* Darkens the color slightly on hover. This is inversed from the nav-item to visually separate the two. */
       &:hover {
         color: var(--silver);
       }
     }
 
+    /* This is the UL holding the nav-items */
     .nav__nav-list {
       /* Removes the ul default styles */
       list-style: none;
@@ -200,49 +209,59 @@
       align-items: center;
       gap: 1rem;
 
+      /* This is the list item (nav-item) in the UL */
       .nav__nav-item {
+
+        /* For links (both normal and visted), add typography styles, and underline animation.  */
         a:link,
         a:visited {
-          border-radius: 0.25rem;
-          padding: 0.5rem;
-          font-size: var(--type-scale-h6);
+          border-radius: 0.25rem; /* Slightly rounds the corners for the outline to look less harsh */
+          padding: 0.5rem; /* Pads around the link to leave space around for the outline and the border to not be squished*/
+          font-size: var(--type-scale-h6);  /* Increases font size */
 
-          text-decoration: none;
-          color: var(--silver);
+          text-decoration: none; /* Removes default underline */
+          color: var(--silver); /* Sets the default link color. */
 
-          padding-bottom: 4px;
-          background-image: linear-gradient(#fff 0 0);
-          background-position: 0 100%; /*OR bottom left*/
-          background-size: 0% 2px;
-          background-repeat: no-repeat;
+          /* Adapted from: https://stackoverflow.com/questions/54616139/how-can-i-animate-underline-from-left-to-right . I'll be explaining how it works to demonstrate my understanding !*/
+          background-image: linear-gradient(#fff 0 0); /* Adds a solid white background image */
+          background-position: 0 100%; /* Positions it on the bottom left*/
+          background-size: 0% 2px; /* It is 0% wide, so cannot be seen, and 2px tall. */
+          background-repeat: no-repeat; /* Prevents the background from repeating */
           transition:
-            background-size 0.3s,
-            background-position 0s 0.3s,
-            /*change after the size immediately*/ color 0.3s,
-            font-weight 0.3s;
+            background-size 0.3s, /* Stretches the size of the background over 0.3s */
+            background-position 0s 0.3s, /* Changes the position immediately (0s) after background-size finished by using the timing of its animation (0.3s) as its delay */ 
+            box-shadow 0.3s,
+            color 0.3s,
+            font-weight 0.3s,
+            outline 0.3s;
         }
 
+        /* When the .nav__nav-item links are hovered over... */
         a:hover {
-          color: var(--white);
-          background-position: 100% 100%; /*OR bottom right*/
-          background-size: 100% 2px;
+          color: var(--white); /* ...changes the color */
+          background-position: 100% 100%; /* ...changes position to the bottom right*/
+          background-size: 100% 2px; /* ...changes the background width to 100% */
         }
 
+        /* When the .nav__nav-item links are actively being clicked... */
         a:active {
-          font-weight: 700;
+          font-weight: 700; /* ...increases the boldness */
         }
 
+        /* When the .nav__nav-item links are focused on... */ 
         a:focus {
-          outline: 2px solid var(--white);
-          outline-offset: 2px;
-          box-shadow: 0 0 4px var(--white);
+          outline: 2px solid var(--white); /* ...adds an outline to the link */
+          outline-offset: 2px; /* ...offets the outline of the link */
+          box-shadow: 0 0 4px var(--white); /* ...adds box-shadow to the link */
         }
       }
     }
 
+    /* When the screen is larger than 700px, display the navigation in a row instead of a column. */
     @media screen and (width > 700px) {
       flex-direction: row;
       justify-content: space-between;
+
       .nav__nav-list {
         flex-direction: row;
       }

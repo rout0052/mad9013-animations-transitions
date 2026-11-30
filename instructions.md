@@ -12,7 +12,11 @@
 
 ✅ The total size of the banner should not change, just the element(s) inside it.
 
-The main area should use view-based CSS animations which are triggered as the user scrolls down the page and certain elements enter or leave the viewport. There should be at least TWO elements that are animated via the view-based animation. Make sure that the page content is long enough that both the animations can run completely.
+The main area should use view-based CSS animations which are triggered as the user scrolls down the page and certain elements enter or leave the viewport.
+
+There should be at least TWO elements that are animated via the view-based animation.
+
+✅ Make sure that the page content is long enough that both the animations can run completely.
 
 ✅ Use a Google font with the two preconnect links and css link. Use a CSS variable for your font stack.
 
