@@ -1,5 +1,5 @@
 /* I added each "part" of the project's CSS into its own layer so it is easier to sort through :) */
-@layer normalize, defaults, nav, banner;
+@layer normalize, defaults, nav, banner, blockquote;
 
 /* My adapted CSS normalize */
 @layer normalize {
@@ -180,7 +180,7 @@
       font-size: var(--type-scale-h5);
       font-weight: 700;
       text-decoration: none;
-      
+
       /* Transitions the color between states. */
       transition: color 0.3s;
 
@@ -211,26 +211,29 @@
 
       /* This is the list item (nav-item) in the UL */
       .nav__nav-item {
-
         /* For links (both normal and visted), add typography styles, and underline animation.  */
         a:link,
         a:visited {
           border-radius: 0.25rem; /* Slightly rounds the corners for the outline to look less harsh */
           padding: 0.5rem; /* Pads around the link to leave space around for the outline and the border to not be squished*/
-          font-size: var(--type-scale-h6);  /* Increases font size */
+          font-size: var(--type-scale-h6); /* Increases font size */
 
           text-decoration: none; /* Removes default underline */
           color: var(--silver); /* Sets the default link color. */
 
           /* Adapted from: https://stackoverflow.com/questions/54616139/how-can-i-animate-underline-from-left-to-right . I'll be explaining how it works to demonstrate my understanding !*/
-          background-image: linear-gradient(#fff 0 0); /* Adds a solid white background image */
+          background-image: linear-gradient(
+            #fff 0 0
+          ); /* Adds a solid white background image */
           background-position: 0 100%; /* Positions it on the bottom left*/
           background-size: 0% 2px; /* It is 0% wide, so cannot be seen, and 2px tall. */
           background-repeat: no-repeat; /* Prevents the background from repeating */
           transition:
-            background-size 0.3s, /* Stretches the size of the background over 0.3s */
-            background-position 0s 0.3s, /* Changes the position immediately (0s) after background-size finished by using the timing of its animation (0.3s) as its delay */ 
-            box-shadow 0.3s,
+            background-size 0.3s,
+            /* Stretches the size of the background over 0.3s */
+              background-position 0s 0.3s,
+            /* Changes the position immediately (0s) after background-size finished by using the timing of its animation (0.3s) as its delay */
+              box-shadow 0.3s,
             color 0.3s,
             font-weight 0.3s,
             outline 0.3s;
@@ -248,7 +251,7 @@
           font-weight: 700; /* ...increases the boldness */
         }
 
-        /* When the .nav__nav-item links are focused on... */ 
+        /* When the .nav__nav-item links are focused on... */
         a:focus {
           outline: 2px solid var(--white); /* ...adds an outline to the link */
           outline-offset: 2px; /* ...offets the outline of the link */
@@ -286,7 +289,7 @@
     /* Flex styles, centering the content */
     display: flex;
     justify-content: center;
-    align-items: center;    
+    align-items: center;
 
     /* Transitions the size of the background over 0.4s */
     transition: background-size 0.4s;
@@ -299,11 +302,13 @@
       .banner__subtitle {
         font-size: var(--type-scale-h6);
       }
-      
+
       text-align: center;
       color: var(--white);
 
-      transform: scale(1.0); /* Not required, but this is good practice to explicitly set the starting state */
+      transform: scale(
+        1
+      ); /* Not required, but this is good practice to explicitly set the starting state */
 
       /* Transition between the transform in 0.4s. The initial scale value of 1.0 --> hover scale value of 1.1  */
       transition: transform 0.4s;
@@ -318,6 +323,70 @@
         /* ...scale the content of the banner up slightly */
         transform: scale(1.05);
       }
+    }
+  }
+}
+
+
+@layer blockquote {
+  /* This is the view() animated item in the <main> tag */
+  .blockquote {
+    /* Sets base colors and spacing */
+    background-color: var(--charcoal);
+    color: var(--silver);
+    padding: 2rem 1rem;
+
+    /* Adds an animation by its name, and then has it controlled using the view() function, on the block axis */
+    animation-name: fadeSlideInAndOut;
+    animation-timeline: view(block);
+
+    /* Sets the font styles for the quote, as well as adding a beginning and trailing curly quotation mark */
+    .blockquote__quote {
+      font-size: var(--type-scale-h5);
+      font-style: italic;
+      font-weight: 800;
+      margin-bottom: 0.25rem;
+
+      &::before {
+        content: "“";
+      }
+      &::after {
+        content: "”";
+      }
+    }
+
+    /* Sets the citation font-size and adds an em-dash before the person's name */
+    .blockquote__citation {
+      font-size: var(--type-scale-h6);
+      &::before {
+        content: "— ";
+      }
+    }
+
+    /* Removes the animation entirely when the user prefers reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+        animation-name: none;
+    }
+  }
+
+  /* This is the animation itself, which  */
+  @keyframes fadeSlideInAndOut {
+    /* Sets it to be invisible and off screen on the left side for the first 5% of the animation */
+    0%, 5% {
+      opacity: 0;
+      transform: translateX(-100%);
+    }
+
+    /* Between 5% and 30%, the opacity becomes opaque, and it is translated to its default position on screen, sliding in from the left. Between 30% and 80%, it stays the same. */
+    30%, 80% {
+      opacity: 1;
+      transform: translateX(0%);
+    }
+
+    /* Between 80% and 100%, the opacity fades back to zero, and the item slides out to the right. */
+    100% {
+      opacity: 0;
+      transform: translateX(100%);
     }
   }
 }
